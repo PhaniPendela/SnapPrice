@@ -36,3 +36,6 @@ frontend/dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Personal reference — not committed to the repo
+PLAN.md

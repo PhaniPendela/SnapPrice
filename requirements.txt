@@ -1,0 +1,10 @@
+pandas
+pyarrow
+numpy
+scikit-learn
+xgboost-cpu
+shap
+joblib
+fastapi
+uvicorn[standard]
+kaggle
