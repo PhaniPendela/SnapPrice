@@ -13,7 +13,7 @@ data/processed/*
 !data/processed/.gitkeep
 
 # Model artifacts
-model/artifacts/*
+# model/artifacts/*
 !model/artifacts/.gitkeep
 
 # Generated cache

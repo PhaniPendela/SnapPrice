@@ -3,19 +3,7 @@
 Explainable home-price estimator for US residential listings. Enter a property,
 get a price range **and** the dollar reasons behind it (XGBoost + SHAP).
 
-## Architecture
-
-```mermaid
-flowchart LR
-  A[realtor.com CSV<br/>~2.2M rows] --> B[etl/pipeline.py<br/>clean + engineer]
-  B --> C[(clean.parquet<br/>~1.59M rows)]
-  C --> D[model/train.py<br/>StandardScaler + XGBoost]
-  D --> E[(pipeline.pkl<br/>+ metadata)]
-  D -.SHAP.-> G[model/explain.py<br/>TreeExplainer]
-  E --> F[api/main.py<br/>FastAPI POST /estimate]
-  G --> F
-  F --> H[frontend<br/>React PriceCard]
-```
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and the decisions behind it.
 
 ## Setup
 
@@ -45,12 +33,30 @@ python model/explain.py
 # 6. API  -> http://127.0.0.1:8000/estimate
 uvicorn api.main:app --reload
 
-# 7. Frontend  -> http://127.0.0.1:5173
+# 7. Frontend  -> http://localhost:3000
 cd frontend && npm install && npm run dev
 ```
 
 ## Notes
 
-- `data/`, model artifacts, and `node_modules/` are gitignored — steps 1–3 regenerate them.
-- `PLAN.md` describes the original India design; this build is the US port
-  (`zip_code` instead of locality, `bed`/`bath` instead of BHK/furnishing, USD).
+- `data/` and `node_modules/` are large/regenerable; the trained artifacts
+  (`model/artifacts/*.pkl`, `cache/comps_cache.json`) are committed so the API
+  runs without retraining.
+
+## Quick start (skip training)
+
+The model and cache are already committed, so a reviewer can skip the data
+download, ETL, and training (steps 1–5 above) and go straight to the app:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/snapprice.git
+cd snapprice
+pip install -r requirements.txt
+
+# API (loads pipeline + SHAP + cache at startup)
+uvicorn api.main:app --reload --port 8000
+
+# In a new terminal — frontend (proxies /estimate to the API)
+cd frontend && npm install && npm start
+# Opens at http://localhost:3000
+```
