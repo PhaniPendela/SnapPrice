@@ -20,6 +20,9 @@ model/artifacts/*
 cache/*
 !cache/.gitkeep
 
+# Raw data archives (extracted into data/raw/)
+Resources/*.zip
+
 # Frontend
 node_modules/
 frontend/build/
