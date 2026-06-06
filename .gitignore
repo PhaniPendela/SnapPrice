@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Data — keep dir structure, ignore contents
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts
+model/artifacts/*
+!model/artifacts/.gitkeep
+
+# Generated cache
+cache/*
+!cache/.gitkeep
+
+# Frontend
+node_modules/
+frontend/build/
+frontend/dist/
+
+# Env / secrets
+.env
+*.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
